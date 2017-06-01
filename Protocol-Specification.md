@@ -44,3 +44,10 @@ None.
 ### Reply Parameters
 * Value (1 octet): requested value
 Requested value is a random odd number between 0 and 99.
+
+## ACCEPT_VALUE
+Send a value to the server.
+### Request Parameters
+* Value (1 octet): sent value
+### Reply Parameters
+None.
