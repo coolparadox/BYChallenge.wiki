@@ -27,6 +27,7 @@ None.
 ### Reply Parameters
 * Protocol version (1 octet): fixed 0x01
 * Working value (1 octet): initial working value for client
+
 Clients must check for protocol version compatibility before proceeding communicating with server.
 
 ## GET_EVEN (0x01)
@@ -34,20 +35,18 @@ Request an even value from server.
 ### Request Parameters
 None.
 ### Reply Parameters
-* Value (1 octet): requested value
-Requested value is a random even number between 0 and 99.
+* Value (1 octet): random even number between 0 and 99
 
 ## GET_ODD (0x02)
 Request an odd value from server.
 ### Request Parameters
 None.
 ### Reply Parameters
-* Value (1 octet): requested value
-Requested value is a random odd number between 0 and 99.
+* Value (1 octet): random odd number between 0 and 99
 
 ## ACCEPT_VALUE (0x03)
 Send a value to the server.
 ### Request Parameters
-* Value (1 octet): sent value
+* Value (1 octet): value
 ### Reply Parameters
 None.
