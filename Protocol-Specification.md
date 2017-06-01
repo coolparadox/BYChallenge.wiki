@@ -2,7 +2,7 @@ This wiki specifies Byne challenge server protocol version 1.
 
 # Considerations
 
-This protocol was designed to be transported over 0MQ sockets. It is assumes that 0MQ:
+This protocol was designed to be transported over 0MQ sockets. It is assumed that 0MQ:
 * takes care of delivery assurance
 * supports variable length messages to a great extent
 * delivers messages without fragmentation
