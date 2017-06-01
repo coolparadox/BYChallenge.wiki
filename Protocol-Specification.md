@@ -9,7 +9,7 @@ This protocol was designed to be transported over 0MQ sockets. It is assumes tha
 * has error correction and/or error detection features with automatic recovery
 
 # General Frame Format
-It's a byte oriented protocol where the first octet is a command, and the remaining ones are eventual parameters:# 
+It's a byte oriented protocol where the first octet is a command, and the remaining ones are eventual parameters:
 ```
 +---------+------------+
 | Command | Parameters |
@@ -29,3 +29,18 @@ None.
 * Working value (1 octet): initial working value for client
 Clients must check for protocol version compatibility before proceeding communicating with server.
 
+## GET_EVEN (0x01)
+Request an even value from server.
+### Request Parameters
+None.
+### Reply Parameters
+* Value (1 octet): requested value
+Requested value is a random even number between 0 and 99.
+
+## GET_ODD (0x02)
+Request an odd value from server.
+### Request Parameters
+None.
+### Reply Parameters
+* Value (1 octet): requested value
+Requested value is a random odd number between 0 and 99.
