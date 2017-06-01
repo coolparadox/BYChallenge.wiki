@@ -1,0 +1,31 @@
+This wiki specifies Byne challenge server protocol version 1.
+
+# Considerations
+
+This protocol was designed to be transported over 0MQ sockets. It is assumes that 0MQ:
+* takes care of delivery assurance
+* supports variable length messages to a great extent
+* delivers messages without fragmentation
+* has error correction and/or error detection features with automatic recovery
+
+# General Frame Format
+It's a byte oriented protocol where the first octet is a command, and the remaining ones are eventual parameters:# 
+```
++---------+------------+
+| Command | Parameters |
++---------+------------+
+|    1    |     n      |
+```
+Clients issue a command to the server, which in turns answer a frame containing the same command in the first octet, followed by the answer when appropriate in a variable number of octets.
+
+# Commands
+
+## HELLO (0x00)
+This must be issued by client as the first request when it connects to the server.
+### Request Parameters
+None.
+### Reply Parameters
+* Protocol version (1 octet): fixed 0x01
+* Working value (1 octet): initial working value for client
+Clients must check for protocol version compatibility before proceeding communicating with server.
+
