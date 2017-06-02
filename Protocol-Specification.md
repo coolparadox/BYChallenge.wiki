@@ -30,6 +30,8 @@ None.
 
 Clients must check for protocol version compatibility before proceeding communicating with server.
 
+The initial working value is equal to the last value sent by the server to the client (see GET_EVEN and GET_ODD). If this is the first time the client connects to the server instance, the initial working value is zero.
+
 ## GET_EVEN (0x01)
 Request an even value from server.
 ### Request Parameters
@@ -37,12 +39,16 @@ None.
 ### Reply Parameters
 * Value (1 octet): random even number between 0 and 99
 
+The server remembers that this value was sent to client and will send a copy of it on client reconnection (see HELLO).
+
 ## GET_ODD (0x02)
 Request an odd value from server.
 ### Request Parameters
 None.
 ### Reply Parameters
 * Value (1 octet): random odd number between 0 and 99
+
+The server remembers that this value was sent to client and will send a copy of it on client reconnection (see HELLO).
 
 ## ACCEPT_VALUE (0x03)
 Send a value to the server.
