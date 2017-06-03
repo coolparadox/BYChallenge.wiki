@@ -30,7 +30,7 @@ Due to the simplicity of the provided services, server is implemented in a singl
 
 A directive that was followed during server development was to be fault tolerant to communication errors, as resilience is an expected trait of servers.
 
-# Client Architecture
+## Client Architecture
 Client is implemented as a main thread that checks for queued events, and two other timed threads for implementing the value increment and notifying the need of updating the increment amount, as requested. The main thread is also responsible for communicating with the server, detect its absence and act upon switching communication to a backup server as a simple redundancy mechanism.
 
 The 500ms increment operation implements automatic turn on the working value in order to keep it in the range from 0 to 99 as requested.
