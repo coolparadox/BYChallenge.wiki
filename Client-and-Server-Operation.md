@@ -19,20 +19,27 @@ The challenge proposed by Byne is to architect and develop a client / server sys
 - Delivery must be done through a git repository of developer's choice. Due date is 02/06/17 at 23:59.
 
 # Architectural Decisions
-## Server
-Due to the simplicity of the provided services, server is implemented in a single thread for code simplicity and resource economy. In this scheme it handles each incoming request immediately and loops back to listening to the next one, keeping a minimum memory footprint.
 
 ## Communication Protocol
 The design of communication protocol is meant to be economic and suited to small bandwidth channels. It relies on 0MQ as a trusted, delivery assured, error free transport layer. This way it can be kept simple.
 
 An important feature of the communication protocol is the presence of a protocol version field at the HELLO command. On reply, server fills this field with the version of the protocol it speaks (currently 1). On reception of the reply, clients can (should) then compare it to the version of the protocol they are prepared to deal with, and take appropriate actions when a mismatch is found.
 
-server code tolerancy
-client code assertions
-automatic turn of counters
+## Server Architecture
+Due to the simplicity of the provided services, server is implemented in a single thread for code simplicity and resource economy. In this scheme it handles each incoming request immediately and loops back to listening to the next one, keeping a minimum memory footprint.
+
+A directive that was followed during server development was to be fault tolerant to communication errors, as resilience is an expected trait of servers.
+
+# Client Architecture
+Client is implemented as a main thread that checks for queued events, and two other timed threads for implementing the value increment and notifying the need of updating the increment amount, as requested. The main thread is also responsible for communicating with the server, detect its absence and act upon switching communication to a backup server as a simple redundancy mechanism.
+
+The 500ms increment operation implements automatic turn on the working value in order to keep it in the range from 0 to 99 as requested.
+
+Different from server code, client is specifically designed to not be fault tolerant to communication errors with server. Indeed, if a server reply is not understood by a client, it is preferred that the client crashes instead of trying to keep up with a server it doesn't understand. There are several assertions in client code to achieve this behavior.
+
+Clients can be of two types: "odd" and "even". This is chosen on client instantiation, and ultimately tells if the client will use the "odd" or "even" service for requesting a value from the server.
+
 REQ-ROUTER for client id
-client type
-protocol version
 redundancy implementation
 
 # Future Potential Developments
