@@ -46,7 +46,8 @@ On instantiation, a client receives a textual identification that it embeds to e
 - server uses a ROUTER socket, that allows it to extract the identity tag of the client on each received message.
 - on reply, server tags messages with the intended client identification, causing 0MQ to deliver the reply back to the originating client.
 
-redundancy implementation
+# Redundancy
 
-# Future Potential Developments
-## ...
+A simple redundancy mechanism is implemented in clients for switching to a backup server on communication timeout with the primary server. User can choose the timeout value.
+
+When a switch to the backup server happens, it is definitive. A manual restart is required in order the client goes back to use the primary server. The rationale for this behavior is try to minimize the impact that an automatic server switch may cause during intense usage, as the switch operation causes clients to hang for quite a few seconds. This is unavoidable when switching from primary to backup server, but can be postponed for the other direction to a moment users are more prone to do it in the client in order cause less disturbance.
