@@ -1,6 +1,6 @@
 The following sample is of a server being accessed by the following clients:
 - Client "1", odd type
-- Client "2", event type
+- Client "2", even type
 
 ```
 INFO:root:Byne challenge server instantiated.
