@@ -39,7 +39,13 @@ Different from server code, client is specifically designed to not be fault tole
 
 Clients can be of two types: "odd" and "even". This is chosen on client instantiation, and ultimately tells if the client will use the "odd" or "even" service for requesting a value from the server.
 
-REQ-ROUTER for client id
+## Identification of Clients
+
+On instantiation, a client receives a textual identification that it embeds to each message it sends to server using 0MQ socket features:
+- client uses a REQ socket, and sets the socket identity with client identification.
+- server uses a ROUTER socket, that allows it to extract the identity tag of the client on each received message.
+- on reply, server tags messages with the intended client identification, causing 0MQ to deliver the reply back to the originating client.
+
 redundancy implementation
 
 # Future Potential Developments
